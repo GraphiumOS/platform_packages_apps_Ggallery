@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Expressive GraphiumOS Brand Tokens -->
+    <color name="graphium_primary">#1A56DB</color>
+    <color name="graphium_on_primary">#FFFFFF</color>
+    <color name="graphium_primary_container">#DCE6FF</color>
+    <color name="graphium_on_primary_container">#001A4D</color>
+
+    <color name="graphium_primary_dark">#93C5FD</color>
+    <color name="graphium_on_primary_dark">#002D6F</color>
+    <color name="graphium_primary_container_dark">#1E3A8A</color>
+    <color name="graphium_on_primary_container_dark">#DBEAFE</color>
+
+    <color name="graphium_secondary">#0F766E</color>
+    <color name="graphium_secondary_dark">#5EEAD4</color>
+    <color name="graphium_tertiary_dark">#C4B5FD</color>
+
+    <!-- Surfaces -->
+    <color name="surface_light">#F8FAFC</color>
+    <color name="surface_container_light">#EBF0F6</color>
+    <color name="surface_dark">#0F131A</color>
+    <color name="surface_container_dark">#181E29</color>
+    <color name="surface_amoled">#000000</color>
+    <color name="surface_container_amoled">#11141B</color>
+    <color name="surface_container_high_amoled">#1B202C</color>
+
+    <!-- Semantic Accents -->
+    <color name="favorite_red">#FF4D6D</color>
+    <color name="emerald_ok">#34D399</color>
+    <color name="danger_red">#F87171</color>
+    <color name="scrim_dark">#B3000000</color>
+    <color name="scrim_pill">#CC101318</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

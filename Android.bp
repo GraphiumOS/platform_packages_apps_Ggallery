@@ -1,0 +1,108 @@
+// GraphiumOS Ggallery (com.graphium.gallery), built from source.
+// Soong port of AndroidStudioProjects/Gallery. Included by vendor/graphium/config/common.mk.
+
+android_library_import {
+    name: "Ggallery-coil-core",
+    aars: ["libs/coil-core-3.1.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "kotlinx-coroutines-android",
+        "okio-lib",
+    ],
+}
+
+android_library_import {
+    name: "Ggallery-coil",
+    aars: ["libs/coil-3.1.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Ggallery-coil-core"],
+}
+
+android_library_import {
+    name: "Ggallery-coil-gif",
+    aars: ["libs/coil-gif-3.1.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Ggallery-coil-core"],
+}
+
+android_library_import {
+    name: "Ggallery-coil-video",
+    aars: ["libs/coil-video-3.1.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Ggallery-coil-core"],
+}
+
+android_app {
+    name: "Ggallery",
+    srcs: [
+        "src/**/*.kt",
+        "src/**/*.java",
+        "src_gen/**/*.java",
+    ],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+
+    sdk_version: "current",
+    min_sdk_version: "33",
+    target_sdk_version: "36",
+    product_specific: true,
+
+    overrides: [
+        "Gallery2",
+    ],
+
+    plugins: [
+        "androidx.room_room-compiler-plugin",
+    ],
+
+    kotlincflags: [
+        "-Xskip-metadata-version-check",
+        "-opt-in=androidx.media3.common.util.UnstableApi",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+        "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+        "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    static_libs: [
+        "Ggallery-coil",
+        "Ggallery-coil-core",
+        "Ggallery-coil-gif",
+        "Ggallery-coil-video",
+        "graphium-media3",
+        "okio-lib",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "com.google.android.material_material",
+        "androidx.activity_activity-ktx",
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.fragment_fragment-ktx",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.recyclerview_recyclerview",
+        "androidx.viewpager2_viewpager2",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.room_room-runtime",
+        "androidx.room_room-ktx",
+        "androidx.datastore_datastore-core",
+        "androidx.datastore_datastore-preferences",
+        "androidx.exifinterface_exifinterface",
+        "androidx.biometric_biometric",
+        "kotlinx-coroutines-android",
+    ],
+}

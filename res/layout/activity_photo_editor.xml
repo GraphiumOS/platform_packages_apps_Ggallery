@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/editorRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090B0E"
+    android:orientation="vertical">
+
+    <!-- Top Editor Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="38dp"
+        android:paddingBottom="8dp">
+
+        <ImageButton android:id="@+id/btnEdClose" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Close" android:src="@drawable/ic_close" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnEdUndo" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Undo" android:src="@drawable/ic_undo" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnEdRedo" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Redo" android:src="@drawable/ic_redo" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnEdReset" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Reset" android:src="@drawable/ic_reset" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnEdCompare" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Compare Original" android:src="@drawable/ic_compare" app:tint="@color/white" />
+
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEdSaveCopy"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Save Copy"
+            app:cornerRadius="20dp"
+            app:icon="@drawable/ic_save" />
+    </LinearLayout>
+
+    <!-- Live Interactive Preview Canvas -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp">
+
+        <com.graphium.gallery.ui.views.EditorCanvasView
+            android:id="@+id/editorCanvasView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ProgressBar
+            android:id="@+id/edLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+        <TextView
+            android:id="@+id/tvEdOriginalBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:background="@drawable/bg_pill_dark"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="ORIGINAL"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Bottom Tool Controls Panel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#13171F"
+        android:orientation="vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp">
+
+        <!-- Crop Panel: Custom draggable corner markers + Single Rotate icon + Flip H & V icons -->
+        <LinearLayout
+            android:id="@+id/panelCrop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvCropHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingBottom="4dp"
+                android:text="Drag corner markers to crop freely"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingVertical="2dp">
+
+                <ImageButton
+                    android:id="@+id/btnRotateSingle"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Rotate 90 degrees"
+                    android:src="@drawable/ic_rotate_right"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnFlipH"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Flip horizontal"
+                    android:src="@drawable/ic_flip"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnFlipV"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Flip vertical"
+                    android:src="@drawable/ic_flip_vertical"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/btnResetCrop"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Reset crop frame"
+                    android:src="@drawable/ic_reset"
+                    app:tint="#94A3B8" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/tvStraightenVal"
+                    android:layout_width="104dp"
+                    android:layout_height="wrap_content"
+                    android:text="Straighten 0°"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderStraighten"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:value="0"
+                    android:valueFrom="-45"
+                    android:valueTo="45" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Adjust Sliders Panel -->
+        <LinearLayout
+            android:id="@+id/panelAdjust"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView android:id="@+id/tvAdjustVal" android:layout_width="124dp" android:layout_height="wrap_content" android:text="Brightness: 0" android:textColor="@color/white" android:textSize="12sp" />
+                <com.google.android.material.slider.Slider android:id="@+id/sliderAdjust" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:value="0" android:valueFrom="-100" android:valueTo="100" />
+            </LinearLayout>
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="14dp" android:scrollbars="none">
+                <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupAdjust" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+        <!-- Filters Panel: Real Image + Filter Preview Thumbnails -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFilterPreviews"
+            android:layout_width="match_parent"
+            android:layout_height="98dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="4dp"
+            android:visibility="gone" />
+
+        <!-- Markup Panel: Circular Color Swatches + Live Sketch Size Preview with Slider -->
+        <LinearLayout
+            android:id="@+id/panelMarkup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:visibility="gone">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/markupColorRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Live circular sketch brush size preview -->
+                <FrameLayout
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pill_dark">
+
+                    <View
+                        android:id="@+id/brushSizePreviewDot"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_gravity="center" />
+                </FrameLayout>
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderBrushSize"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:value="12"
+                    android:valueFrom="4"
+                    android:valueTo="36" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Text Overlay Panel: Add Text + Circular Color Selection + Size Slider -->
+        <LinearLayout
+            android:id="@+id/panelText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etOverlayText"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_dark"
+                    android:hint="Type text, then drag on photo..."
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddText"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="Add" />
+
+                <ImageButton
+                    android:id="@+id/btnDeleteText"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Delete selected text"
+                    android:src="@drawable/ic_delete"
+                    app:tint="@color/danger_red" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/textColorRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="Size"
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderTextSize"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:value="65"
+                    android:valueFrom="30"
+                    android:valueTo="130" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Red-Eye Panel -->
+        <TextView
+            android:id="@+id/panelRedEye"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="14dp"
+            android:text="Tap directly on red eyes in the photo to naturally darken pupils"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- Bottom Tool Tabs -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupEditorTabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdCrop" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Crop" />
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdAdjust" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Adjust" />
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdFilters" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Filters" />
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdMarkup" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Markup" />
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdText" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Text" />
+                <com.google.android.material.chip.Chip android:id="@+id/tabEdRedEye" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Red-Eye" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+    </LinearLayout>
+</LinearLayout>

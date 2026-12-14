@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.Gallery" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/graphium_primary_dark</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/graphium_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_on_primary_container_dark</item>
+        <item name="colorSecondary">@color/graphium_secondary_dark</item>
+        <item name="android:windowBackground">@color/surface_dark</item>
+        <item name="android:colorBackground">@color/surface_dark</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_dark</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_dark</item>
+        <item name="colorSurfaceContainer">@color/surface_container_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

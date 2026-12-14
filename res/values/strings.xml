@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GraphiumOS Photos</string>
+    <string name="select_group">Select group</string>
+    <string name="search_objects_dates_albums_places">Search objects, dates, albums, places...</string>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootCoordinator"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Tablet / Large-Screen Adaptive Layout with NavigationRail -->
+    <LinearLayout
+        android:id="@+id/mainContentShell"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <com.google.android.material.navigationrail.NavigationRailView
+            android:id="@+id/navRail"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/menu_bottom_nav" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragmentContainer"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- Floating Contextual Multi-Select Action Bar -->
+    <LinearLayout
+        android:id="@+id/floatingSelectionBar"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_floating_bar"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:visibility="gone">
+
+        <ImageButton android:id="@+id/btnSelClose" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Clear" android:src="@drawable/ic_close" app:tint="@color/white" />
+        <TextView android:id="@+id/tvSelCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="8dp" android:text="0" android:textColor="@color/white" android:textSize="15sp" android:textStyle="bold" />
+        <ImageButton android:id="@+id/btnSelShare" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Share" android:src="@drawable/ic_share" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnSelFavorite" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Favorite" android:src="@drawable/ic_favorite_border" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnSelAddAlbum" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Album" android:src="@drawable/ic_add" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnSelMoveCopy" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Move" android:src="@drawable/ic_move" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnSelVault" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Vault" android:src="@drawable/ic_lock" app:tint="@color/white" />
+        <ImageButton android:id="@+id/btnSelTrash" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Trash" android:src="@drawable/ic_delete" app:tint="@color/danger_red" />
+    </LinearLayout>
+
+    <!-- GraphiumOS Dynamic Island Live Processing Pill -->
+    <LinearLayout
+        android:id="@+id/dynamicIslandPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_dynamic_island"
+        android:elevation="14dp"
+        android:minWidth="240dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:visibility="gone">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ProgressBar android:id="@+id/islandSpinner" style="?android:attr/progressBarStyleSmall" android:layout_width="18dp" android:layout_height="18dp" android:indeterminate="true" />
+            <ImageView android:id="@+id/islandDoneIcon" android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="Done" android:src="@drawable/ic_check_circle" android:visibility="gone" app:tint="@color/emerald_ok" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/tvIslandTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Indexing Offline" android:textColor="@color/white" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvIslandSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100% private" android:textColor="#CBD5E1" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/islandProgress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:max="100" app:trackCornerRadius="2dp" />
+    </LinearLayout>
+
+    <!-- Permission Overlay -->
+    <LinearLayout
+        android:id="@+id/permissionOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorBackground"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GraphiumOS Photos" android:textSize="28sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="100% Offline Photo &amp; Video Gallery" android:textColor="?android:attr/textColorSecondary" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnGrantPermission" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Allow Photo &amp; Video Access" />
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle elevation shadow -->
+    <path
+        android:fillColor="#1A1B3B8C"
+        android:pathData="M37,33h34c4.42,0 8,3.58 8,8v30c0,4.42 -3.58,8 -8,8H37c-4.42,0 -8,-3.58 -8,-8V41C29,36.58 32.58,33 37,33z" />
+
+    <!-- White Photo Frame Card -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M37,31h34c4.42,0 8,3.58 8,8v30c0,4.42 -3.58,8 -8,8H37c-4.42,0 -8,-3.58 -8,-8V39C29,34.58 32.58,31 37,31z" />
+
+    <!-- Inner Sky Canvas -->
+    <path
+        android:fillColor="#FFD4DEF7"
+        android:pathData="M39,36h30c2.76,0 5,2.24 5,5v24c0,2.76 -2.24,5 -5,5H39c-2.76,0 -5,-2.24 -5,-5V41C34,38.24 36.24,36 39,36z" />
+
+    <!-- Sun Circle -->
+    <path
+        android:fillColor="#FF5B82F6"
+        android:pathData="M64,41A4.5,4.5 0,1 1,64 50A4.5,4.5 0,1 1,64 41z" />
+
+    <!-- Back Mountain Peak -->
+    <path
+        android:fillColor="#FF5B82F6"
+        android:pathData="M50,70 L61,54.5c1.1,-1.5 3.3,-1.5 4.4,0L74,66.5V65c0,2.76 -2.24,5 -5,5H50z" />
+
+    <!-- Front Mountain Peak (primary indigo) -->
+    <path
+        android:fillColor="#FF2B5CE6"
+        android:pathData="M34,65v0c0,2.76 2.24,5 5,5h26L50.8,50.8c-1.2,-1.6 -3.6,-1.6 -4.8,0L34,65z" />
+
+    <!-- Deep Accent Slope -->
+    <path
+        android:fillColor="#FF1B3FA8"
+        android:pathData="M48.4,49.6L65,70H50.5L48.4,49.6z" />
+</vector>
